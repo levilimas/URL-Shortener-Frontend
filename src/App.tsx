@@ -1,13 +1,21 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Navbar } from '@/components/layout/Navbar';
+import { Home } from '@/pages/Home';
+import { Login } from '@/pages/Login';
+import { Register } from '@/pages/Register';
+import { Dashboard } from '@/pages/Dashboard';
+
 function App() {
   return (
-    <main style={{ fontFamily: 'system-ui', padding: '2rem', maxWidth: 640 }}>
-      <h1>Encurtador</h1>
-      <p>
-        Esqueleto Vite + React. A API Nest está em outro processo (ex.:{' '}
-        <code>http://localhost:3000</code>); em dev o Vite repassa{' '}
-        <code>/api</code> via proxy (veja <code>vite.config.ts</code>).
-      </p>
-    </main>
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
